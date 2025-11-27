@@ -11,6 +11,83 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
+## 🚀 Getting Started
+
+### Prerequisites
+- Python 3.10 or higher
+- pip (Python package installer)
+- Virtual environment (recommended)
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/MicrosoftDocs/mslearn-advanced-copilot.git
+   cd mslearn-advanced-copilot
+   ```
+
+2. **Create and activate a virtual environment** (optional but recommended)
+   ```bash
+   # On Windows
+   python -m venv venv
+   venv\Scripts\activate
+
+   # On macOS/Linux
+   python -m venv venv
+   source venv/bin/activate
+   ```
+
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+### Running the Application
+
+1. **Start the FastAPI server**
+   ```bash
+   uvicorn main:app --reload
+   ```
+   The server will start at `http://localhost:8000`
+
+2. **Access the API documentation**
+   - Open your browser and navigate to `http://localhost:8000/docs` (Swagger UI)
+   - Alternatively, visit `http://localhost:8000/redoc` (ReDoc documentation)
+
+### Running Tests
+
+Execute the test suite using pytest:
+```bash
+pytest test_main.py
+```
+
+To run tests with verbose output:
+```bash
+pytest test_main.py -v
+```
+
+## 📚 API Endpoints
+
+The Travel Weather API provides the following endpoints:
+
+- **GET `/`** - Redirects to API documentation
+- **GET `/countries`** - Returns a list of all available countries
+- **GET `/countries/{country}`** - Returns a list of cities for a specific country
+- **GET `/countries/{country}/{city}/{month}`** - Returns historical high and low temperatures for a city in a given month
+
+### Example Usage
+
+```bash
+# Get all countries
+curl http://localhost:8000/countries
+
+# Get cities in Spain
+curl http://localhost:8000/countries/Spain
+
+# Get weather data for London in January
+curl http://localhost:8000/countries/England/London/January
+```
+
 ## 💪🏽 Exercise
 The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
 
@@ -59,9 +136,32 @@ Finally, verify the new endpoint is working by trying it out by going to the `/d
 
 🚀 Congratulations, through the exercise, you haven't only used copilot to generate code but also done it in an interactive and fun way! You can use GitHub Copilot to not only generate code, but write documentation, test your applications and more.
 
+## 📁 Project Structure
 
+```
+mslearn-advanced-copilot/
+├── main.py              # FastAPI application with route definitions
+├── test_main.py         # Unit tests for the API endpoints
+├── weather.json         # Historical weather data for cities
+├── requirements.txt     # Python package dependencies
+└── .devcontainer/       # Dev container configuration for Codespaces
+```
 
-# Legal Notices
+## 🔧 Development
+
+- **Main application code**: [main.py](main.py)
+- **Test file**: [test_main.py](test_main.py)
+- **Weather data**: [weather.json](weather.json)
+
+### Making Changes
+
+When modifying the API:
+1. Update the route in [main.py](main.py)
+2. Add corresponding tests to [test_main.py](test_main.py)
+3. Run tests to ensure functionality: `pytest test_main.py -v`
+4. Test the endpoint at `http://localhost:8000/docs`
+
+## 📝 Legal Notices
 
 Microsoft and any contributors grant you a license to the Microsoft documentation and other content
 in this repository under the [Creative Commons Attribution 4.0 International Public License](https://creativecommons.org/licenses/by/4.0/legalcode),
